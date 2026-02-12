@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Precious ❤️</title>
+
+<style>
+    body{
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        margin-top: 120px;
+        color: white;
+        overflow: hidden;
+    }
+
+    h1{
+        font-size: 42px;
+    }
+
+    p{
+        font-size: 22px;
+    }
+
+    button{
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        margin: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yes{
+        background: #28a745;
+        color: white;
+    }
+
+    #no{
+        background: #dc3545;
+        color: white;
+        position: absolute;
+    }
+
+    #message{
+        font-size: 28px;
+        margin-top: 30px;
+        display: none;
+    }
+
+    .heart{
+        position: fixed;
+        color: white;
+        font-size: 20px;
+        animation: float 4s linear infinite;
+    }
+
+    @keyframes float{
+        0%{
+            transform: translateY(0);
+            opacity:1;
+        }
+        100%{
+            transform: translateY(-800px);
+            opacity:0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Hi Precious ❤️</h1>
+<p>I have been wanting to tell you something for a while...</p>
+<h2>Will you be my Valentine? 💕</h2>
+
+<button id="yes">YES 😍</button>
+<button id="no">No 🙈</button>
+
+<div id="message">
+    💖 Precious, you just made me the happiest man alive! 💖
+    <br><br>
+    I promise to care for you, pray for you, support you, and still choose you every single day ❤️
+</div>
+
+<!-- Background Music -->
+<audio id="bgmusic" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b2b8bb7c0.mp3?filename=romantic-background-112190.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const music = document.getElementById("bgmusic");
+
+// Some phones block autoplay — start music after first touch
+document.body.addEventListener("click", function(){
+    music.play();
+});
+
+// NO button runs away
+noBtn.addEventListener("mouseover", function(){
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES clicked
+yesBtn.addEventListener("click", function(){
+    message.style.display = "block";
+    createHearts();
+});
+
+// Floating hearts
+function createHearts(){
+    for(let i=0;i<30;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "-20px";
+        heart.style.animationDuration = (Math.random()*2+3) + "s";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
